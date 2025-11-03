@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>도시의 역설 • 청계천의 역사</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app-container">
+        
+        <div class="map-container">
+            
+            <div class="axis x-axis"></div>
+            <div class="axis y-axis"></div>
+
+            <button id="info-button" aria-label="프로젝트 정보">i</button>
+
+            <div id="map-legend">
+                <div class="legend-title">[ 지도 읽기 ]</div>
+                <div class="legend-item">
+                    <span>가로축 (X)</span>
+                    <span>← 계획 (Planned) | 자생 (Organic) →</span>
+                </div>
+                <div class="legend-item">
+                    <span>세로축 (Y)</span>
+                    <span>↑ 기능 (Function) | 삶 (Life) ↓</span>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <div id="timeline-slider-container">
+        <div class="slider-labels">
+            <span data-step="0">조선시대</span>
+            <span data-step="1">1950~70</span>
+            <span data-step="2">1970~2003</span>
+            <span data-step="3">2000~현재</span>
+            <span data-step="4" class="active">전체 시대</span>
+        </div>
+        <input type="range" id="timeline-slider" min="0" max="4" value="4" step="1">
+    </div>
+
+    <div id="tooltip" class="hidden"></div>
+
+    <div id="modal-overlay" class="hidden">
+        <div class="modal-content">
+            <button id="close-modal" aria-label="닫기">&times;</button>
+            
+            <div class="modal-image-container">
+                <img id="modal-image" src="" alt="아카이브 사진">
+            </div>
+            
+            <h2 id="modal-keyword">키워드</h2>
+            <span id="modal-era">시대</span>
+            <p id="modal-features">특징 설명이 여기에 들어갑니다.</p>
+            <p id="modal-info">데이터/정보가 여기에 들어갑니다.</p>
+        </div>
+    </div>
+    
+    <div id="article-panel" class="hidden">
+        <button id="close-panel" aria-label="패널 닫기">&times;</button>
+        <div class="article-content">
+            
+            <h2>도시가 기록하지 않은 것들</h2>
+            <p class="article-subtitle">"도시의 역사는 누구를 위주로 기술되는지 주목해야 한다."</p>
+
+            <p>서울은 기억상실증의 도시이다. 도시 공동 장소의 기억을 삭제하는 것을 넘어, 그러한 공간이 존재했다는 사실을 부정하는 도시이다. 청계천이 원래 고가도로였다는 사실을, 한강이 백사장이 있고 물이 맑아 수영할 수 있는 강이었다는 사실을 아는 사람들도 거의 없다. 문제는 한강 변이나 청계천이 콘크리트여서 불편하다고 느끼는 사람도 별로 없다는 점이다.</p>
+            
+            <p>하지만 우리 도시 행정가들과 시민들이 왜 청계천 개발이라는 선택을 했는지, 과연 그 선택이 지속가능했는지에 대해서는 질문할 필요가 있다. (중략...) 청계천은 이들 지역 노점상의 이야기 및 청계천 복원 문제를 제대로 기록하거나 공론화할 시간을 갖지 못한 채 짧은 시간에 개발되었으며, 소수자들의 의견과 싸움 또한 공식 역사에 담기지 못했다.</p>
+
+            <h3>청계천의 지속 불가능한 개발</h3>
+            
+            <p>청계천 사업은 추진 당시 지속가능한 녹색성장으로 소개되었다. (중략...) 그러나 도시 재난 회복력과 방재 능력은 취약해졌다. 청계천은 불투수율이 70%가 넘는 하천으로 건강한 자연하천이 아니라 수돗물을 흘려보내는 거대한 어항이라고 할 수 있다. (중략...)</p>
+            
+            <p>더 큰 문제는 비민주적인 프로젝트 과정이었다. 서울시는 천 번 이상 상인들을 만났다고 했지만, 상인 대표회를 둘로 나눠 서울시에 우호적인 측하고만 협상을 진행했으며, 그나마 노점상인들은 만나주지도 않았다. (중략...) 2007년 서울시는 청계천 상인 6만여 명 중 이주 의사가 있는 6097명에게 특별분양 자격을 줬지만, 약속보다 분양가가 훨씬 높게 책정된 가든파이브에 실제로 입주한 상인은 1028명에 불과했다.</p>
+
+            <p>당시 주로 청계 7–8가에서 장사 하던 천여 명 노점상인들은 복원 계획의 논의에 초대조차 받지 못했고 서울시는 2003년 11월30일 새벽 공권력 5,000여 명과 공무원, 용역 최소 3,000명 이상을 투입하여 천여 개가 넘는 노점철거를 강행했다. (중략...)</p>
+            
+            <p>역사문화 복원에 대해서도 원래 목적을 거의 이루지 못했다. (중략...)</p>
+            
+            <p class="article-quote">“지금의 형편을 바라보면서 미력이나마 보태게 된 내 처지가 한탄스럽다. 발등을 찧고 싶을 만치 후회와 분노를 느낀다. ... 노점상인들이 안타깝다.”<br>- 박경리, 2004년 동아일보 특별기고</p>
+
+            <hr class="article-divider">
+
+            <p class="article-source">
+                본 텍스트의 일부는 '리슨투더시티(Listen to the City)'의 박은선 님이 작성한 아티클 "Cheonggyecheon, Dongdaemun Gentrification: Artist’s Note" (2017)에서 청계천 관련 내용을 발췌 및 편집한 것입니다.<br>
+                <a href="https://medium.com/seoul-libre-maps/cheonggyecheon-dongdaemun-gentrification-artists-note-1fa54a48ccb2" target="_blank">전체 원문 읽기 (Medium)</a>
+            </p>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+/* ------------------------------------- */
+/* --- 0. 기본 및 폰트 설정 (라이트 모드) --- */
+/* ------------------------------------- */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+    overflow: hidden;
+    background-color: #f4f4f4; 
+    color: #333; 
+}
+
+/* ------------------------------------- */
+/* --- 1. 유틸리티 클래스 (★모달 문제 해결 핵심★) --- */
+/* ------------------------------------- */
+
+/* hidden 클래스는 JS가 토글하며 요소를 숨기거나 보이게 합니다. */
+.hidden { 
+    opacity: 0 !important; 
+    visibility: hidden !important; 
+    pointer-events: none !important; /* 숨겨져 있을 때 클릭 방지 (매우 중요) */
+    transition: opacity 0.3s ease, visibility 0s 0.3s !important; /* 숨길 때 0.3s 후 visibility:hidden 적용 */
+}
+
+
+/* ------------------------------------- */
+/* --- 2. 메인 앱 레이아웃 --- */
+/* ------------------------------------- */
+#app-container { display: flex; width: 100%; height: 100%; }
+
+
+/* ------------------------------------- */
+/* --- 3. 지도 (라이트 모드) --- */
+/* ------------------------------------- */
+.map-container {
+    flex-grow: 1;
+    position: relative;
+    background-color: #fdfdfd; 
+    background-image: 
+        repeating-linear-gradient(#eee 0, #eee 1px, transparent 1px, transparent 10px),
+        repeating-linear-gradient(90deg, #eee 0, #eee 1px, transparent 1px, transparent 10px);
+    background-size: 10px 10px;
+    perspective: 1000px;
+    z-index: 10; /* 기본 지도 레이어 */
+}
+
+/* 개념적 좌표축 */
+.axis {
+    position: absolute;
+    opacity: 0.5; 
+    z-index: 1;
+    pointer-events: none;
+}
+.x-axis { top: 50%; left: 0; width: 100%; height: 1px; border-top: 1px dashed #aaa; }
+.y-axis { left: 50%; top: 0; width: 1px; height: 100%; border-left: 1px dashed #aaa; }
+
+/* 정보 버튼 스타일 */
+#info-button {
+    position: absolute; 
+    top: 20px; 
+    right: 20px; /* 오른쪽 상단으로 이동 */
+    z-index: 100; /* 지도 위에 표시 */
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: #555;
+    font-size: 1.0em;
+    font-weight: 700;
+    font-family: 'Times New Roman', serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+#info-button:hover {
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* 지도 범례 */
+#map-legend {
+    position: absolute;
+    right: 20px;
+    bottom: 90px; /* 슬라이더 위쪽으로 위치 */
+    padding: 8px 12px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    color: #555;
+    font-size: 0.7em;
+}
+.legend-title {
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+}
+.legend-item { display: flex; justify-content: space-between; gap: 15px; }
+.legend-item span:first-child { font-weight: 500; color: #333; }
+.legend-item span:last-child { color: #555; text-align: right; }
+
+/* 아이콘 스타일 (도형) */
+.map-icon {
+    position: absolute;
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.1s linear; 
+    transform-style: preserve-3d;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    box-sizing: border-box;
+    will-change: transform, opacity; /* 성능 최적화 */
+}
+.map-icon:hover { 
+    z-index: 100; /* 호버 시 z-index 증가 */
+}
+
+.icon-dot { background-color: #007bff; opacity: 0.6; border-radius: 50%; }
+.icon-square { background-color: #f0e68c; opacity: 0.8; }
+.icon-triangle {
+    background-color: transparent !important; width: 0 !important; height: 0 !important;
+    border-left: var(--size) solid transparent;
+    border-right: var(--size) solid transparent;
+    border-bottom: var(--size) solid #dc3545;
+    opacity: 0.7;
+}
+.icon-circle { 
+    background-color: transparent !important; 
+    border: 2px dotted #888;
+    opacity: 0.7; 
+    border-radius: 50%;
+}
+.gentrification-icon {
+    border: 2px dotted #dc3545 !important;
+    background-color: transparent !important;
+    border-radius: 50%;
+    animation: pulseShadow 2.5s infinite ease-in-out;
+}
+
+/* ------------------------------------- */
+/* --- 4. 타임라인 슬라이더 --- */
+/* ------------------------------------- */
+#timeline-slider-container {
+    position: fixed;
+    bottom: 0; /* 하단으로 이동 */
+    left: 0;
+    width: 100%;
+    padding: 15px 30px 20px 30px;
+    box-sizing: border-box;
+    z-index: 500; /* 지도/아이콘 위에 표시 */
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-top: 1px solid rgba(0, 0, 0, 0.1); 
+}
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8em;
+    color: #555;
+    margin-bottom: 10px;
+    padding: 0 5px;
+}
+.slider-labels span { transition: color 0.2s ease; cursor: pointer; }
+.slider-labels span.active { color: #000; font-weight: 600; }
+
+input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 3px; background: #ddd;
+    outline: none; opacity: 0.7; transition: opacity .2s;
+}
+input[type="range"]:hover { opacity: 1; }
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 20px; height: 20px; background: #333;
+    border-radius: 50%; cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+input[type="range"]::-moz-range-thumb {
+    width: 20px; height: 20px; background: #333;
+    border-radius: 50%; cursor: pointer; border: none;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ------------------------------------- */
+/* --- 5. 툴팁 스타일 --- */
+/* ------------------------------------- */
+#tooltip {
+    position: fixed;
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    z-index: 999; /* 모달 바로 아래 */
+    pointer-events: none;
+}
+
+/* ------------------------------------- */
+/* --- 6. ★★★ 모달 (아이콘 팝업) - 수정 완료 ★★★ --- */
+/* ------------------------------------- */
+#modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    
+    /* ★★★ 모달이 표시될 때의 상태를 명시적으로 정의합니다. ★★★ */
+    opacity: 1; 
+    pointer-events: auto;
+    transition: opacity 0.3s ease, visibility 0s; /* 보일 때는 즉시 visibility:visible */
+    
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000; /* 최상위 */
+}
+/* .hidden 클래스가 제거되면 이 스타일이 적용되어 모달이 보입니다. */
+
+
+.modal-content {
+    padding: 25px 35px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    max-height: 80vh;
+    overflow-y: auto;
+}
+#close-modal {
+    position: absolute; top: 10px; right: 15px;
+    background: none; border: none; font-size: 2.5em;
+    color: #777; z-index: 10; cursor: pointer;
+}
+.modal-image-container {
+    width: 90%; margin-bottom: 25px;
+    border-radius: 30px; overflow: hidden;
+    background-color: #eee;
+    margin-left: 5%; /* 중앙 정렬 */
+}
+#modal-image { width: 100%; height: auto; display: block; }
+
+#modal-keyword { 
+    font-size: 1.4em;
+    margin: 0 0 13px 0;
+    color: #000;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+    font-weight: 600;
+    text-shadow: none;
+}
+#modal-era {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: #333;
+    background-color: rgba(220, 220, 220, 0.8);
+    padding: 3px 8px;
+    border-radius: 5px;
+}
+#modal-features { 
+    font-size: 0.95em;
+    margin-top: 15px;
+    color: #333;
+    line-height: 1.6;
+    text-shadow: none;
+}
+#modal-info {
+    font-size: 0.85em;
+    margin-top: 15px;
+    color: #555;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+    line-height: 1.5;
+}
+#modal-info a {
+    color: #007aff;
+    text-decoration: underline;
+    font-weight: 600;
+}
+#modal-info a:hover { color: #0056b3; }
+
+
+/* ------------------------------------- */
+/* --- 7. 아티클 패널 스타일 --- */
+/* ------------------------------------- */
+#article-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 400px; /* 패널 너비 */
+    max-width: 90%;
+    height: 100%;
+    z-index: 900; /* 모달보다 낮지만 지도/슬라이더보다 높음 */
+    
+    background: rgba(255, 255, 255, 0.7); 
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+    
+    transform: translateX(100%); /* 기본적으로 숨김 */
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#article-panel.visible {
+    transform: translateX(0%); /* 'visible' 클래스 추가 시 나타남 */
+}
+#close-panel {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2.5em;
+    color: #777;
+    z-index: 10;
+    cursor: pointer;
+}
+.article-content {
+    padding: 30px 40px;
+    height: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+/* ... (아티클 내부 요소 스타일은 그대로 유지) ... */
+.article-content h2 { font-size: 1.5em; margin: 40px 0 5px 0; color: #000; font-weight: 700; }
+.article-content h3 { font-size: 1em; margin: 30px 0 10px 0; color: #111; font-weight: 700; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+.article-content .article-subtitle { font-size: 0.95em; color: #555; font-style: italic; margin-bottom: 20px; }
+.article-content p { font-size: 0.95em; color: #333; line-height: 1.7; margin-bottom: 20px; }
+.article-content .article-quote { font-size: 0.9em; color: #555; font-style: italic; border-left: 3px solid #aaa; padding-left: 15px; margin: 20px 0; }
+.article-content .article-divider { border: none; border-top: 1px solid #ddd; margin: 30px 0; }
+.article-content .article-source { font-size: 0.8em; color: #666; line-height: 1.6; }
+.article-content .article-source a { color: #007aff; text-decoration: underline; font-weight: 600; }
+.article-content .article-source a:hover { color: #0056b3; }
+
+
+/* ------------------------------------- */
+/* --- 8. 애니메이션 (맥박) --- */
+/* ------------------------------------- */
+@keyframes pulseShadow {
+  0% { box-shadow: 0 0 5px 0px rgba(220, 53, 69, 0.3); }
+  50% { box-shadow: 0 0 15px 8px rgba(220, 53, 69, 0.7); }
+  100% { box-shadow: 0 0 5px 0px rgba(220, 53, 69, 0.3); }
+}
+
+/* ------------------------------------- */
+/* --- ★★★ 최종 수정본 (클래스 충돌 방지) ★★★ --- */
+/* ------------------------------------- */
+document.addEventListener('DOMContentLoaded', () => {
+
+    /* ------------------------------------- */
+    /* --- 1. 데이터 정의 (생략) --- */
+    /* ------------------------------------- */
+    // (이전 데이터는 그대로 유지)
+    const cheonggyeData = { 
+        "joseon": {
+            name: "조선시대",
+            visual: { shape: 'dot', color: '#007bff' },
+            content: [ 
+                { keyword: '자연 하천 (개천)', era: '조선시대', features: "조선시대의 청계천은 \"개천(開川)\"이라 불린 자연 하천이었습니다.", info: "주요 기능은 도시의 배수로 역할이었습니다.", imageURL: "https://i.imgur.com/9LR4qkc.jpeg" },
+                { keyword: '도성의 경계선', era: '조선시대', features: "청계천은 도성의 남북을 가르는 도시의 경계선이었습니다.", info: "양반가와 상민촌이 청계천을 사이에 두고 구분되며, 물리적 하천이 계급의 경계로 작용했습니다.", imageURL: "https://i.imgur.com/oYDkyJd.jpeg" },
+                { keyword: '배수로 기능', era: '조선시대', features: "한양 도성의 중심을 가로지르며 생활 하수를 배출하는 핵심 배수로였습니다.", info: "태종(太宗) 때부터 준설 및 제방 공사를 시작했습니다.", imageURL: "https://i.imgur.com/EI5IblF.jpeg" }
+            ],
+            icons: [
+                { x: '35%', y: '22%', size: '10px' }, { x: '36%', y: '25%', size: '8px' },
+                { x: '38%', y: '28%', size: '10px' }, { x: '39%', y: '24%', size: '9px' },
+                { x: '40%', y: '30%', size: '12px' }, { x: '41%', y: '32%', size: '10px' },
+                { x: '42%', y: '40%', size: '10px' }, { x: '44%', y: '42%', size: '8px' },
+                { x: '45%', y: '35%', size: '11px' }, { x: '47%', y: '38%', size: '10px' }
+            ]
+        },
+        "slum": {
+            name: "1950~70",
+            visual: { shape: 'square', color: '#f0e68c' },
+            content: [
+                { keyword: '생존의 공동체', era: '1950~70년대', features: "판잣집 사이에는 작은 시장, 공동 우물이 있었습니다.", info: "비공식이지만 강한 연대의 삶이 존재했습니다.", imageURL: "https://i.imgur.com/iJuMZQ6.jpeg" },
+                { keyword: '도시의 그림자', era: '1950~70년대', features: "판자촌은 공식 지도에서 지워졌습니다.", info: "행정적으로 존재하지 않는 공간, 그러나 도시의 생존을 지탱하는 비가시적 근육이었습니다.", imageURL: "https://i.imgur.com/iJKqIuo.jpeg" },
+                { keyword: '위생과 배제', era: '1950~70년대', features: "도시는 판자촌을 ‘오염된 공간’으로 규정하고 철거 대상으로 삼았습니다.", info: "하지만 철거는 단지 가난을 감추는 행위에 불과했습니다.", imageURL: "https://i.imgur.com/JqJUdLA.jpeg" }
+            ],
+            icons: [
+                { x: '51%', y: '65%', size: '15px' }, { x: '52%', y: '68%', size: '12px' },
+                { x: '53%', y: '62%', size: '10px' }, { x: '54%', y: '70%', size: '14px' },
+                { x: '55%', y: '66%', size: '16px' }, { x: '57%', y: '72%', size: '13px' },
+                { x: '58%', y: '58%', size: '15px' }, { x: '59%', y: '78%', size: '12px' },
+                { x: '60%', y: '72%', size: '17px' }, { x: '61%', y: '60%', size: '14px' },
+                { x: '62%', y: '75%', size: '15px' }, { x: '63%', y: '65%', size: '13px' },
+                { x: '64%', y: '78%', size: '16px' }, { x: '65%', y: '70%', size: '14px' }
+            ]
+        },
+        "overpass": {
+            name: "1970~2003",
+            visual: { shape: 'triangle', color: '#dc3545' },
+            content: [
+                { keyword: '속도의 신화', era: '1970~2003년', features: "청계고가는 '근대화의 속도'를 상징했습니다.", info: "자동차 중심의 도시 설계는'효율'을 위해 사람을 배제했습니다.<br><br><a href='https://youtu.be/9MfkgJauhRQ?si=cje6dPY6loDJeLuK' target='_blank'>[영상] 대한뉴스 제 719호-우리는 건설한다 (Youtube)</a>", imageURL: "https://i.imgur.com/Y8pj2ag.png" },
+                { keyword: '균열의 시작', era: '1970~2003년', features: "도시 확장과 함께 사람들은 밀려나고, 하천은 콘크리트 아래로 묻혔습니다.", info: "청계천은 ‘보이지 않는 강’이 되었고, 그 위에 개발의 신화가 세워졌습니다.", imageURL: "https://i.imgur.com/e6DYnNv.png" },
+                { keyword: '공구상과 산업지대', era: '1970~2003년', features: "고가 아래는 수많은 공구상과 중소공업의 심장부였습니다.", info: "‘소리와 기름 냄새의 도시’, 손노동의 풍경이 형성되었습니다.", imageURL: "https://i.imgur.com/zUS1DIt.jpeg" }
+            ],
+            icons: [
+                { x: '36%', y: '23%', size: '22px' }, { x: '37%', y: '26%', size: '20px' },
+                { x: '38%', y: '29%', size: '22px' }, { x: '39%', y: '31%', size: '21px' },
+                { x: '40%', y: '33%', size: '24px' }, { x: '41%', y: '36%', size: '22px' },
+                { x: '42%', y: '42%', size: '22px' }, { x: '43%', y: '40%', size: '20px' },
+                { x: '44%', y: '34%', size: '22px' }, { x: '45%', y: '37%', size: '21px' },
+                { x: '46%', y: '44%', size: '23px' }, { x: '47%', y: '41%', size: '22px' }
+            ]
+        },
+        "park": {
+            name: "2000~현재",
+            visual: { shape: 'circle', color: '#888' },
+            content: [
+                { keyword: '도시 브랜드화', era: '2000년대~현재', features: "청계천 복원은 ‘서울형 도시재생’의 성공 모델로 홍보되었습니다.", info: "서울의 이미지를 ‘친환경·세련된 도시’로 재브랜딩하는 계기가 되었지만, 실질적 복지 개선 효과는 미미했습니다.", imageURL: "https://i.imgur.com/3nrVw8K.jpeg" },
+                { keyword: '관광지화', era: '2000년대~현재', features: "복원된 청계천은 외국인 관광코스로 편입되어 ‘도시 명소’로 소비되었습니다.", info: "지역 주민의 일상 공간이 아닌, 외부인을 위한 전시적 공간으로 변했습니다.", imageURL: "https://i.imgur.com/XGsfALK.jpeg" },
+                { keyword: '과거의 삭제', era: '2000년대~현재', features: "판자촌과 고가도로의 흔적은 대부분 철거되어, 물리적 기억이 사라졌습니다.", info: "복원의 과정에서 ‘불편한 역사’는 지워지고, ‘깨끗한 도시 이미지’만 남았습니다.", imageURL: "https://i.imgur.com/XGsfALK.jpeg" },
+                { keyword: '보이지 않는 노동', era: '2000년대~현재', features: "청계천 재생은 수많은 노동자의 손으로 이루어졌지만, 그들의 이름은 기록되지 않았습니다.", info: "도시의 ‘청결한 표면’ 아래에는 여전히 비가시적인 노동의 층위가 존재합니다.", imageURL: "https://i.imgur.com/XGsfALK.jpeg"},
+                { keyword: '인공 생태계', era: '2000년대~현재', features: "복원된 하천의 수질과 생태계는 ‘자연’이라기보다 철저히 관리된 인공 구조물입니다.", info: "이는 ‘자연의 재현’이 아니라, 도시가 통제하는 새로운 형태의 자연입니다.", imageURL: "https://i.imgur.com/3nrVw8K.jpeg" },
+                { keyword: '보이지 않는 사람들', era: '2000년대~현재', features: "재생 사업 이후, 노숙인과 비공식 상인들은 다시 주변부로 밀려났습니다.", info: "‘도시의 미관’이라는 이유로, 사회적 약자들이 또다시 배제되었습니다.", imageURL: "https://i.imgur.com/XGsfALK.jpeg" },
+                { keyword: '젠트리피케이션', era: '2000년대~현재', features: "환경 개선과 유동 인구 증가는 필연적으로 임대료 급등을 가져왔습니다.", info: "익선동, 을지로 등 인근 지역으로 파급되며 원주민과 영세 상인들이 밀려났습니다.", 'class': 'gentrification', imageURL: "https://i.imgur.com/XGsfALK.jpeg" },
+                { keyword: '임대료 상승', era: '2000년대~현재', features: "청계천 인근 상권의 임대료가 폭등하며 기존의 상업 생태계가 붕괴되기 시작했습니다.", info: "공구상, 헌책방 등 청계천의 역사를 함께한 상점들이 자취를 감추었습니다.", 'class': 'gentrification' }
+            ],
+            icons: [
+                { x: '37%', y: '24%', size: '24px' }, { x: '38%', y: '27%', size: '22px' },
+                { x: '39%', y: '30%', size: '24px' }, { x: '40%', y: '32%', size: '23px' },
+                { x: '41%', y: '35%', size: '26px' }, { x: '42%', y: '38%', size: '24px' },
+                { x: '52%', y: '66%', size: '28px', 'class': 'gentrification' },
+                { x: '53%', y: '69%', size: '25px', 'class': 'gentrification' },
+                { x: '54%', y: '63%', size: '26px', 'class': 'gentrification' },
+                { x: '55%', y: '71%', size: '27px', 'class': 'gentrification' },
+                { x: '56%', y: '67%', size: '29px', 'class': 'gentrification' },
+                { x: '58%', y: '73%', size: '26px', 'class': 'gentrification' },
+                { x: '59%', y: '59%', size: '28px', 'class': 'gentrification' },
+                { x: '60%', y: '64%', size: '25px', 'class': 'gentrification' },
+                { x: '61%', y: '71%', size: '30px', 'class': 'gentrification' },
+                { x: '62%', y: '66%', size: '27px', 'class': 'gentrification' },
+                { x: '63%', y: '73%', size: '28px', 'class': 'gentrification' },
+                { x: '64%', y: '69%', size: '26px', 'class': 'gentrification' }
+            ]
+        }
+    };
+    
+    let contentIndex = { "joseon": 0, "slum": 0, "overpass": 0, "park_park": 0, "park_gent": 0 };
+    const eras = ['joseon', 'slum', 'overpass', 'park'];
+
+
+    /* ------------------------------------- */
+    /* --- 2. DOM 요소 선택 --- */
+    /* ------------------------------------- */
+    const mapContainer = document.querySelector('.map-container');
+    const tooltip = document.getElementById('tooltip');
+    const timelineSlider = document.getElementById('timeline-slider');
+    const sliderLabels = document.querySelector('.slider-labels');
+    
+    // 모달(팝업) 요소
+    const modalOverlay = document.getElementById('modal-overlay');
+    const closeModalButton = document.getElementById('close-modal');
+    const modalImageContainer = document.querySelector('.modal-image-container');
+    const modalImage = document.getElementById('modal-image');
+    
+    // 아티클 패널 요소
+    const infoButton = document.getElementById('info-button');
+    const articlePanel = document.getElementById('article-panel');
+    const closePanelButton = document.getElementById('close-panel');
+
+    // ★ 초기 로딩 시 article-panel에서 .hidden 클래스 제거 (CSS의 visible 로직만 사용하도록)
+    if (articlePanel) {
+         articlePanel.classList.remove('hidden');
+    }
+
+    /* ------------------------------------- */
+    /* --- 3. 핵심 기능 함수 --- */
+    /* ------------------------------------- */
+
+    /** 1. 모든 아이콘을 지도에 렌더링 */
+    function renderAllIcons() {
+        if (!mapContainer) return;
+        const icons = mapContainer.querySelectorAll('.map-icon');
+        icons.forEach(icon => icon.remove());
+
+        Object.keys(cheonggyeData).forEach(layerId => {
+            const layer = cheonggyeData[layerId];
+            layer.icons.forEach(iconData => {
+                createIcon(iconData, layer.visual, layerId);
+            });
+        });
+        handleSliderChange({ target: timelineSlider });
+    }
+
+    /** 2. 아이콘 생성 */
+    function createIcon(iconData, visual, layerId) {
+        const iconEl = document.createElement('div');
+        let shape = visual.shape;
+        
+        if (layerId === 'park' && iconData.class === 'gentrification') {
+            iconEl.classList.add(iconData.class + '-icon');
+            iconEl.style.animationDelay = `${Math.random() * 2.5}s`;
+        }
+        
+        iconEl.className = `map-icon icon-${shape}`;
+        iconEl.dataset.era = layerId;
+
+        if (shape === 'triangle') {
+            iconEl.style.setProperty('--size', `${parseInt(iconData.size) / 2}px`);
+        }
+        
+        iconEl.style.left = iconData.x;
+        iconEl.style.top = iconData.y;
+        iconEl.style.width = iconData.size;
+        iconEl.style.height = iconData.size;
+        
+        if (shape === 'dot') iconEl.style.backgroundColor = visual.color;
+        else if (shape === 'square') iconEl.style.backgroundColor = visual.color;
+
+        // --- 이벤트 리스너 ---
+        iconEl.addEventListener('mouseenter', e => {
+            if (tooltip) {
+                tooltip.textContent = cheonggyeData[layerId].name;
+                tooltip.classList.remove('hidden');
+                document.addEventListener('mousemove', moveTooltip);
+            }
+        });
+        iconEl.addEventListener('mouseleave', () => {
+            if (tooltip) tooltip.classList.add('hidden');
+            document.removeEventListener('mousemove', moveTooltip);
+        });
+        
+        // ★ 클릭: 아이콘 팝업 모달 열기
+        iconEl.addEventListener('click', () => {
+             // ★ 모달을 열기 전에 패널 닫기
+            hidePanel();
+            const dataObject = getModalData(layerId, iconData.class);
+            if (dataObject) showModal(dataObject);
+        });
+
+        if (mapContainer) mapContainer.appendChild(iconEl);
+    }
+    
+    /** 3. 슬라이더 변경 핸들러 (생략) */
+    function handleSliderChange(e) {
+        const currentValue = parseInt(e.target.value);
+        const allIcons = mapContainer.querySelectorAll('.map-icon');
+        
+        allIcons.forEach(icon => {
+            const iconEra = icon.dataset.era;
+            const eraIndex = eras.indexOf(iconEra);
+            icon.style.pointerEvents = 'auto';
+            if (currentValue === 4) { icon.style.opacity = 1; }
+            else if (eraIndex === currentValue) { icon.style.opacity = 1; }
+            else if (eraIndex < currentValue) { icon.style.opacity = 0.15; icon.style.pointerEvents = 'none'; }
+            else { icon.style.opacity = 0; icon.style.pointerEvents = 'none'; }
+        });
+        updateSliderLabels(currentValue);
+    }
+    
+    /** 4. 슬라이더 라벨 업데이트 (생략) */
+    function updateSliderLabels(currentValue) {
+        if (!sliderLabels) return;
+        sliderLabels.querySelectorAll('span').forEach(label => {
+            label.classList.toggle('active', parseInt(label.dataset.step) === currentValue);
+        });
+    }
+
+    /** 5. 툴팁 마우스 따라다니기 (생략) */
+    function moveTooltip(e) {
+        if (tooltip) {
+            tooltip.style.left = `${e.clientX + 15}px`;
+            tooltip.style.top = `${e.clientY + 15}px`;
+        }
+    }
+
+    /** 6. 모달에 보낼 데이터 객체 생성 (생략) */
+    function getModalData(layerId, iconClass) {
+        if (!cheonggyeData[layerId]) return null;
+        const contents = cheonggyeData[layerId].content;
+        if (!contents || contents.length === 0) return null;
+
+        let iconData;
+        let contentKey;
+
+        if (layerId === 'park') {
+            if (iconClass === 'gentrification') {
+                contentKey = 'park_gent';
+                const gentContents = contents.filter(c => c.class === 'gentrification');
+                if (gentContents.length > 0) {
+                    let gentIndex = contentIndex[contentKey] || 0;
+                    iconData = gentContents[gentIndex];
+                    contentIndex[contentKey] = (gentIndex + 1) % gentContents.length;
+                }
+            } else {
+                contentKey = 'park_park';
+                const parkContents = contents.filter(c => c.class !== 'gentrification');
+                if (parkContents.length > 0) {
+                    let parkIndex = contentIndex[contentKey] || 0;
+                    iconData = parkContents[parkIndex];
+                    contentIndex[contentKey] = (parkIndex + 1) % parkContents.length;
+                }
+            }
+        } else {
+            contentKey = layerId;
+            let currentIndex = contentIndex[contentKey] || 0;
+            iconData = contents[currentIndex];
+            contentIndex[contentKey] = (currentIndex + 1) % contents.length;
+        }
+        return iconData;
+    }
+
+    /** 7. 모달(팝업) 보이기 (아이콘 팝업용) */
+    function showModal(dataObject) {
+        if (!modalOverlay || !dataObject) return;
+
+        document.getElementById('modal-keyword').textContent = dataObject.keyword;
+        document.getElementById('modal-era').textContent = dataObject.era;
+        document.getElementById('modal-features').innerHTML = dataObject.features;
+        document.getElementById('modal-info').innerHTML = dataObject.info;
+        
+        if (dataObject.imageURL && modalImageContainer && modalImage) {
+            modalImage.src = dataObject.imageURL;
+            modalImageContainer.style.display = 'block';
+        } else if (modalImageContainer) {
+            modalImageContainer.style.display = 'none';
+        }
+        
+        // ★ 모달 표시: .hidden 클래스 제거
+        modalOverlay.classList.remove('hidden');
+    }
+
+    /** 8. 모달(팝업) 숨기기 */
+    function hideModal() {
+        if (modalOverlay) modalOverlay.classList.add('hidden');
+    }
+
+    /** 9. ★★★ 아티클 패널 보이기 (visible만 사용) ★★★ */
+    function showPanel() {
+        if (articlePanel) {
+            // ★ 패널을 열기 전에 모달 닫기
+            hideModal();
+            articlePanel.classList.add('visible');
+        }
+    }
+
+    /** 10. ★★★ 아티클 패널 숨기기 (visible만 사용) ★★★ */
+    function hidePanel() {
+        if (articlePanel) {
+            articlePanel.classList.remove('visible');
+        }
+    }
+    
+    /** 11. 패럴랙스 효과 핸들러 (생략) */
+    function handleParallax(e) {
+        if (!mapContainer) return;
+        const rect = mapContainer.getBoundingClientRect();
+        const mouseX = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+        const mouseY = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+        const moveFactor = 10; 
+        const icons = mapContainer.querySelectorAll('.map-icon');
+        
+        icons.forEach(icon => {
+            const yPos = parseInt(icon.style.top) / 100;
+            const zFactor = 1 + (yPos - 0.5) * 0.5;
+            const moveX = -(mouseX * moveFactor) * zFactor;
+            const moveY = -(mouseY * moveFactor) * zFactor;
+            
+            if (!icon.matches(':hover')) {
+                 icon.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
+            } else {
+                 icon.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) scale(1.5)`;
+            }
+        });
+    }
+
+    /* ------------------------------------- */
+    /* --- 4. 앱 초기화 및 이벤트 리스너 연결 --- */
+    /* ------------------------------------- */
+    
+    renderAllIcons();
+    
+    if (timelineSlider) {
+        updateSliderLabels(parseInt(timelineSlider.value));
+        timelineSlider.addEventListener('input', handleSliderChange);
+    }
+    
+    // 아이콘 팝업 모달 리스너
+    if (closeModalButton) {
+        closeModalButton.addEventListener('click', hideModal);
+    }
+    if (modalOverlay) {
+        modalOverlay.addEventListener('click', e => {
+            if (e.target === modalOverlay) {
+                hideModal();
+            }
+        });
+    }
+    
+    if (mapContainer) {
+        mapContainer.addEventListener('mousemove', handleParallax);
+    }
+    
+    // 아티클 패널 리스너
+    if (infoButton) {
+        infoButton.addEventListener('click', showPanel);
+    }
+    if (closePanelButton) {
+        closePanelButton.addEventListener('click', hidePanel);
+    }
+    
+});
